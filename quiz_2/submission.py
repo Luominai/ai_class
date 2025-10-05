@@ -85,7 +85,7 @@ def learnPredictor(trainExamples, validationExamples, featureExtractor, numIters
         devError = evaluatePredictor(validationData, predictor)
         
         # after an iteration of SGD, print error
-        print(f"[epoch {i}] train err=${trainError} dev error=${devError}")
+        print(f"[epoch {i + 1}] train err=${trainError} dev error=${devError}")
         # print(weights)
     
 
@@ -140,7 +140,7 @@ def extractCharacterFeatures(n):
         # BEGIN_YOUR_CODE (our solution is 6 lines of code, but don't worry if you deviate from this)
         no_whitespace = "".join(x.split(" "))
         features = {}
-        for i in range(len(no_whitespace) - n):
+        for i in range(len(no_whitespace) - n + 1):
             substr = no_whitespace[i:i+3]
             features[substr] = features.get(substr, 0) + 1
 
@@ -149,14 +149,18 @@ def extractCharacterFeatures(n):
         # END_YOUR_CODE
     return extract
 
+
+# Test with use_phi
 exampleWeights = {
     "good": 1,
-    "great": 2,
+    "great": 3,
     "bad": -1,
-    "terrible": -2
+    "terrible": -4,
+    "like": 2
 }
 trainExamples = generateDataset(800, exampleWeights)
 devExamples = generateDataset(200, exampleWeights)
+print(learnPredictor(trainExamples, devExamples, extractWordFeatures, numIters=20, use_phi=True, eta = 0.1))
 
-# print(trainExamples[0:5])
-print(learnPredictor(trainExamples, devExamples, extractWordFeatures, numIters=6, use_phi=True, eta = 0.1))
+# # test extractCharacterFeatures
+# print(extractCharacterFeatures(3)("I like movies"))
