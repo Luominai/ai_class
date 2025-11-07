@@ -1,0 +1,19 @@
+You are given words with vowels removed. Restore the vowels to form the most fluent sentence using a
+bigram cost function. You are also given a function possibleFills(word) that returns all valid completions
+of that word.
+
+2a. Give an example where a greedy vowel insertion approach fails.
+
+This bigram function would consider the previous word when determining sentence fluency.
+A greedy algorithm might create a words that makes sense with the previous word,
+but doesn't make sense in the context of the whole sentence
+
+"break, then repair"
+["brk", "thn"]
+
+["make", "this", "project", "better"]
+["mk", "ths", "prjct", "bttr"]
+
+
+2b. Write or describe an algorithm using UCS to find the best vowel restoration.
+

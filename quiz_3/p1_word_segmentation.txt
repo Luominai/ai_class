@@ -1,0 +1,27 @@
+You are given a string of lowercase letters without spaces. Insert spaces to form the most fluent
+sequence of words according to a unigram cost function. Use Uniform Cost Search (UCS) to find the
+optimal segmentation.
+
+1a. Give an example where a greedy approach would fail to find the best segmentation.
+
+Given:  dict:   A dictionary containing a list of recognized words
+        str:    A string of actual words with spaces removed
+
+If this greedy algorithm works by reading str one character at a time,
+checking if the accumulated characters form a word in dict, and splitting each time it finds a recognized word,
+then it would fail to recognize words whose prefix is also in the dictionary.
+
+If a dictionary contains both "fall" and "falling" then the greedy algorithm would never
+split to make "falling" since "fall" would be seen first and chosen
+
+
+1b. Write or describe an algorithm using UCS to find the optimal segmentation.
+
+Given:  dict:   A dictionary containing a list of recognized words
+        str:    A string of actual words with spaces removed
+
+Create a priority queue consisting of 
+
+Check if any word in dict is a prefix of str. If any word is found, 
+
+"longisland" -> 

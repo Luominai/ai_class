@@ -1,0 +1,3 @@
+a. Is UCS a special case of A*? Explain briefly.
+b. Is BFS a special case of UCS? Explain briefly.
+

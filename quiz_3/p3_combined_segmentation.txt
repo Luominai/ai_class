@@ -1,0 +1,8 @@
+You are given a string that has no spaces and no vowels. Insert both spaces and vowels to form the
+most fluent sequence using a bigram cost function.
+
+3a. Define the search problem formally: What are the states, actions, costs, start state, and goal state?
+
+
+3b. Describe or implement an algorithm using UCS to find the optimal reconstruction.
+

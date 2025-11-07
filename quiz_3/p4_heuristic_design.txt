@@ -1,0 +1,3 @@
+Design a relaxed version of the combined reconstruction problem where costs are simplified to create a
+valid heuristic for A*. Explain how this heuristic satisfies consistency.
+
